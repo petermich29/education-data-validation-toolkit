@@ -18,15 +18,20 @@ A Python-based toolkit for automating the validation, quality control, cleaning,
 - **Structural & Schema Validation**: Verifies mandatory columns, detects missing worksheets, maps column aliases or slight header misspellings, and distinguishes blocking structural errors from informational notices.
 - **Non-Destructive Data Cleaning**: Normalizes whitespace, numeric formatting (e.g., `"1,200"`, `" 620 "`), academic year ranges, and ISCED level aliases without ever silently replacing missing values with zero.
 - **Statistical & Demographic Consistency Rules**:
-  - Gender enrollment identity: $N_{\text{total}} = N_{\text{male}} + N_{\text{female}}$
-  - Official age-group bounds: $N_{\text{age\_appropriate}} \le N_{\text{total}}$
-  - ISCED education level and age-bracket alignment (`6-11`, `12-14`, `15-17`)
-  - Composite logical key duplicate detection: `(country_code, year, institution_id, education_level)` separating exact duplicates, conflicting duplicates, and cross-year metadata inconsistencies
-  - Longitudinal year-over-year (YoY) enrollment variation checks ($\pm 50\%$) and statistical outlier flagging without automatic record deletion
+  - **Gender enrollment identity**:
+    $$N_{\text{total}} = N_{\text{male}} + N_{\text{female}}$$
+  - **Official age-group bounds**:
+    $$N_{\text{official age}} \le N_{\text{total}}$$
+  - **ISCED education level and age-bracket alignment** (`6-11`, `12-14`, `15-17`)
+  - **Composite logical key duplicate detection**: `(country_code, year, institution_id, education_level)` separating exact duplicates, conflicting duplicates, and cross-year metadata inconsistencies
+  - **Longitudinal year-over-year (YoY) enrollment variation checks** (±50%) and statistical outlier flagging without automatic record deletion
 - **Educational Indicator Calculation & Cross-Verification**:
-  - Female Enrollment Proportion ($P_f = \frac{N_f}{N_{\text{total}}} \times 100$)
-  - Student-Teacher Ratio ($R_{et} = \frac{N_{\text{students}}}{N_{\text{teachers}}}$)
-  - Gross Enrollment Rate ($\text{GER / TBS} = \frac{N_{\text{total}}}{N_{\text{school\_age\_pop}}} \times 100$, supporting valid rates $>100\%$)
+  - **Female Enrollment Proportion (%)**:
+    $$P_f = \frac{N_{\text{female}}}{N_{\text{total}}} \times 100$$
+  - **Student-Teacher Ratio**:
+    $$R_{et} = \frac{N_{\text{students}}}{N_{\text{teachers}}}$$
+  - **Gross Enrollment Rate (GER / TBS, %)** (supporting valid rates > 100%):
+    $$\text{GER} = \frac{N_{\text{total}}}{N_{\text{school-age pop}}} \times 100$$
   - Zero-denominator protection and automatic comparison between declared and recalculated indicators
 - **Multi-Source Consolidation & Analyst-Ready Reports**: Exports formatted multi-sheet Excel reports (`validation_report.xlsx`, `consolidated_data.xlsx`), statistical CSV (`consolidated_data.csv`), JSON metrics (`quality_summary.json`), and execution logs (`execution_log.txt`).
 
@@ -205,8 +210,8 @@ After execution, the `outputs/` folder contains five deliverables:
    - `Summary`: High-level execution KPIs and anomaly counts broken down by rule and severity.
    - `Errors`: Blocking anomalies (`ERROR`) with source filename, sheet, exact 1-based Excel row number, institution ID, variable, observed value, violated rule ID, explanation, and remediation suggestion.
    - `Warnings`: Non-blocking anomalies (`WARNING` / `INFO`) such as extreme student-teacher ratios, YoY enrollment jumps, unknown regional labels, or declared-vs-recalculated indicator discrepancies.
-   - `Validated_Data`: All accepted records ($421$ clean records + $11$ records with non-blocking warnings = $432$ consolidated rows) enriched with calculated indicators.
-   - `Rejected_Data`: The $18$ rejected records accompanied by `rejection_rules` and `rejection_reasons`.
+   - `Validated_Data`: All accepted records (421 clean records + 11 records with non-blocking warnings = 432 consolidated rows) enriched with calculated indicators.
+   - `Rejected_Data`: The 18 rejected records accompanied by `rejection_rules` and `rejection_reasons`.
    - `Country_Statistics`: Country-level aggregation of submission quality, acceptance rates, enrollment totals, and average indicators.
 2. **`consolidated_data.xlsx`** — Clean multi-country dataset ready for Excel analysis (`Validated_Data` and `Country_Statistics`).
 3. **`consolidated_data.csv`** — Flat UTF-8 CSV export for ingestion into R, Stata, SAS, Python, or BI tools.

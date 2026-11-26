@@ -44,14 +44,24 @@ All validation rules, thresholds, and severity assignments are externalized in `
 | `INVALID_DATA_TYPE` | `ERROR` | Numeric field contains unparseable text (e.g., `"approx 420"`) or non-integer decimals in a count column. | Replace text annotations with exact integer counts. |
 | `INVALID_YEAR_FORMAT` | `ERROR` | `year` column contains an invalid string (e.g., `"202X"`) that cannot be parsed as a 4-digit year. | Enter a 4-digit integer year (e.g., `2024`). |
 | `YEAR_OUT_OF_RANGE` | `ERROR` | Parsed `year` falls outside the configured `[min_year, max_year]` interval (`[2015, 2026]`). | Correct the typographical error in the school year. |
-| `NEGATIVE_VALUE` | `ERROR` | Any count variable (`total_enrollment`, `male_enrollment`, `female_enrollment`, `teachers_total`, `classrooms_total`, `age_appropriate_enrollment`, `school_age_population`) is $< 0$. | Replace negative values with non-negative counts. |
+| `NEGATIVE_VALUE` | `ERROR` | Any count variable (`total_enrollment`, `male_enrollment`, `female_enrollment`, `teachers_total`, `classrooms_total`, `age_appropriate_enrollment`, `school_age_population`) is < 0. | Replace negative values with non-negative counts. |
 
 ### D. Demographic & Operational Consistency Rules (`validation_rules.py`)
+
+The fundamental demographic consistency equations verified for every record are:
+
+$$
+N_{\text{total}} = N_{\text{male}} + N_{\text{female}}
+$$
+
+$$
+0 \le N_{\text{official age}} \le N_{\text{total}}
+$$
 
 | Rule ID | Default Severity | Description & Trigger Condition | Remediation Suggestion |
 | :--- | :---: | :--- | :--- |
 | `ENROLLMENT_CONSISTENCY` | `ERROR` | Violates fundamental identity $N_{\text{total}} = N_{\text{male}} + N_{\text{female}}$. | Reconcile gender breakdown against total enrollment. |
-| `AGE_ENROLLMENT_EXCEEDS_TOTAL` | `ERROR` | `age_appropriate_enrollment > total_enrollment` (subset cannot exceed total enrolled students). | Verify official-age student count and total enrollment. |
+| `AGE_ENROLLMENT_EXCEEDS_TOTAL` | `ERROR` | `age_appropriate_enrollment > total_enrollment` ($N_{\text{official age}} > N_{\text{total}}$). | Verify official-age student count and total enrollment. |
 | `ZERO_TEACHERS_WITH_ENROLLMENT` | `WARNING` | `total_enrollment > 0` while `teachers_total == 0`. | Check whether missing teacher data was coded as `0`. |
 | `ZERO_CLASSROOMS_WITH_ENROLLMENT` | `WARNING` | `total_enrollment > 0` while `classrooms_total == 0`. | Check whether classroom infrastructure data was coded as `0`. |
 
@@ -78,14 +88,14 @@ All validation rules, thresholds, and severity assignments are externalized in `
 | :--- | :---: | :--- | :--- |
 | `EXTREME_ENROLLMENT` | `WARNING` | `total_enrollment > 5000` (configurable via `max_enrollment_warning`). | Confirm figure is for a single establishment, not a district total. |
 | `EXTREME_TEACHERS_COUNT` | `WARNING` | `teachers_total > 250` (configurable via `max_teachers_warning`). | Check whether non-teaching staff or district totals were included. |
-| `EXTREME_STUDENT_TEACHER_RATIO` | `WARNING` | Pupil-teacher ratio $< 5.0$ or $> 75.0$. | Verify enrollment and active full-time teacher headcount. |
-| `EXTREME_CLASSROOM_DENSITY` | `WARNING` | Students per classroom $> 90.0$. | Check whether double-shift instruction explains high classroom density. |
-| `SUSPICIOUS_GROSS_ENROLLMENT_RATE` | `WARNING` | Gross Enrollment Rate (GER) $< 15.0\%$ or $> 150.0\%$. Note: GER between $100\%$ and $150\%$ is accepted without warning. | Verify the catchment `school_age_population` denominator. |
-| `ABNORMAL_YOY_VARIATION` | `WARNING` | Year-over-year change in `total_enrollment` for the same `(country_code, institution_id, education_level)` across consecutive years exceeds $\pm 50.0\%$. | Confirm whether a school merger, split, or data entry error occurred. |
+| `EXTREME_STUDENT_TEACHER_RATIO` | `WARNING` | Pupil-teacher ratio $R_{et} < 5.0$ or $R_{et} > 75.0$. | Verify enrollment and active full-time teacher headcount. |
+| `EXTREME_CLASSROOM_DENSITY` | `WARNING` | Students per classroom $D_{\text{class}} > 90.0$. | Check whether double-shift instruction explains high classroom density. |
+| `SUSPICIOUS_GROSS_ENROLLMENT_RATE` | `WARNING` | Gross Enrollment Rate $\text{GER} < 15.0\%$ or $\text{GER} > 150.0\%$. Note: GER between 100% and 150% is accepted without warning. | Verify the catchment `school_age_population` denominator. |
+| `ABNORMAL_YOY_VARIATION` | `WARNING` | Year-over-year relative change $\Delta_{\text{YoY}} = \frac{N_t - N_{t-1}}{N_{t-1}} \times 100$ exceeds ±50.0%. | Confirm whether a school merger, split, or data entry error occurred. |
 
 ### H. Indicator Verification Rules (`indicator_calculator.py`)
 
 | Rule ID | Default Severity | Description & Trigger Condition | Remediation Suggestion |
 | :--- | :---: | :--- | :--- |
 | `INDICATOR_ZERO_DENOMINATOR` | `WARNING` | Denominator (`total_enrollment`, `teachers_total`, or `school_age_population`) is `0`, preventing ratio/rate calculation. | Verify denominator; indicator is safely set to `NaN`. |
-| `DECLARED_INDICATOR_MISMATCH` | `WARNING` | Absolute difference between declared indicator (`declared_female_pct`, `declared_student_teacher_ratio`, `declared_ger`) and recalculated indicator exceeds configured tolerance (`1.0` pp or `0.5` ratio units). | Use the recalculated indicator derived from validated raw counts. |
+| `DECLARED_INDICATOR_MISMATCH` | `WARNING` | Absolute difference $\lvert I_{\text{declared}} - I_{\text{recalculated}} \rvert$ exceeds configured tolerance (`1.0` percentage point or `0.5` ratio units). | Use the recalculated indicator derived from validated raw counts. |
