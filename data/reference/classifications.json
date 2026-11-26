@@ -1,0 +1,55 @@
+{
+  "countries": {
+    "CTA": {
+      "country_name": "Republic of Aurelia",
+      "regions": ["North", "South", "East", "West", "Central", "Capital District"]
+    },
+    "CTB": {
+      "country_name": "Kingdom of Borealis",
+      "regions": ["Highlands", "Lowlands", "Coastal", "Metropolitan", "Eastern Valley"]
+    },
+    "CTC": {
+      "country_name": "Federation of Cyrenia",
+      "regions": ["Maritime", "Savannah", "Central Plateau", "Delta", "Northern Frontier"]
+    }
+  },
+  "education_levels": {
+    "ISCED_1_PRIMARY": {
+      "label": "Primary Education (ISCED 1)",
+      "official_age_group": "6-11",
+      "min_age": 6,
+      "max_age": 11
+    },
+    "ISCED_2_LOWER_SECONDARY": {
+      "label": "Lower Secondary Education (ISCED 2)",
+      "official_age_group": "12-14",
+      "min_age": 12,
+      "max_age": 14
+    },
+    "ISCED_3_UPPER_SECONDARY": {
+      "label": "Upper Secondary Education (ISCED 3)",
+      "official_age_group": "15-17",
+      "min_age": 15,
+      "max_age": 17
+    }
+  },
+  "education_level_aliases": {
+    "PRIMARY": "ISCED_1_PRIMARY",
+    "ISCED 1": "ISCED_1_PRIMARY",
+    "ISCED_1": "ISCED_1_PRIMARY",
+    "PRIMAIRE": "ISCED_1_PRIMARY",
+    "LOWER SECONDARY": "ISCED_2_LOWER_SECONDARY",
+    "LOWER_SECONDARY": "ISCED_2_LOWER_SECONDARY",
+    "ISCED 2": "ISCED_2_LOWER_SECONDARY",
+    "ISCED_2": "ISCED_2_LOWER_SECONDARY",
+    "UPPER SECONDARY": "ISCED_3_UPPER_SECONDARY",
+    "UPPER_SECONDARY": "ISCED_3_UPPER_SECONDARY",
+    "ISCED 3": "ISCED_3_UPPER_SECONDARY",
+    "ISCED_3": "ISCED_3_UPPER_SECONDARY"
+  },
+  "allowed_age_groups": [
+    "6-11",
+    "12-14",
+    "15-17"
+  ]
+}

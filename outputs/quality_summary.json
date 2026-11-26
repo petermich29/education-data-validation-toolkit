@@ -1,0 +1,119 @@
+{
+  "generated_at_utc": "2026-11-26T18:59:10.763070+00:00",
+  "toolkit_version": "1.0.0",
+  "execution_summary": {
+    "input_files_detected": 3,
+    "files_successfully_read": 3,
+    "total_records": 450,
+    "valid_records_clean": 421,
+    "valid_records_with_warnings": 11,
+    "consolidated_records_total": 432,
+    "records_with_errors": 18,
+    "records_with_warnings": 11,
+    "validation_rules_executed": 24,
+    "errors_detected": 18,
+    "warnings_detected": 17,
+    "info_detected": 0,
+    "consolidation_status": "SUCCESS"
+  },
+  "anomalies_by_rule": {
+    "ABNORMAL_YOY_VARIATION": 4,
+    "AGE_ENROLLMENT_EXCEEDS_TOTAL": 1,
+    "CONFLICTING_DUPLICATE": 1,
+    "DECLARED_INDICATOR_MISMATCH": 2,
+    "ENROLLMENT_CONSISTENCY": 3,
+    "EXACT_DUPLICATE": 1,
+    "EXTREME_CLASSROOM_DENSITY": 1,
+    "EXTREME_STUDENT_TEACHER_RATIO": 2,
+    "EXTREME_TEACHERS_COUNT": 1,
+    "INDICATOR_ZERO_DENOMINATOR": 1,
+    "INSTITUTION_METADATA_INCONSISTENCY": 1,
+    "INVALID_AGE_GROUP": 1,
+    "INVALID_DATA_TYPE": 1,
+    "INVALID_EDUCATION_LEVEL": 1,
+    "INVALID_YEAR_FORMAT": 1,
+    "MISSING_CRITICAL_VALUE": 1,
+    "MISSING_IDENTIFIER": 3,
+    "MISSING_OPTIONAL_VALUE": 1,
+    "NEGATIVE_VALUE": 2,
+    "SUSPICIOUS_GROSS_ENROLLMENT_RATE": 1,
+    "UNKNOWN_COUNTRY_CODE": 1,
+    "UNKNOWN_REGION_CATEGORY": 1,
+    "YEAR_OUT_OF_RANGE": 1,
+    "ZERO_CLASSROOMS_WITH_ENROLLMENT": 1,
+    "ZERO_TEACHERS_WITH_ENROLLMENT": 1
+  },
+  "anomalies_by_file": {
+    "Country_A.xlsx": {
+      "ERROR": 6,
+      "WARNING": 7,
+      "INFO": 0
+    },
+    "Country_B.xlsx": {
+      "ERROR": 6,
+      "WARNING": 5,
+      "INFO": 0
+    },
+    "Country_C.xlsx": {
+      "ERROR": 6,
+      "WARNING": 5,
+      "INFO": 0
+    }
+  },
+  "country_statistics": [
+    {
+      "source_file": "Country_A.xlsx",
+      "country_code": "CTA",
+      "country_name": "Republic of Aurelia",
+      "total_records": 150,
+      "clean_records": 141,
+      "records_with_warnings": 3,
+      "accepted_records_total": 144,
+      "rejected_records_with_errors": 6,
+      "acceptance_rate_pct": 96.0,
+      "total_students_enrolled": 85347,
+      "male_students_enrolled": 42393,
+      "female_students_enrolled": 42954,
+      "total_teachers": 3460,
+      "avg_female_enrollment_pct": 50.22,
+      "avg_student_teacher_ratio": 25.83,
+      "avg_gross_enrollment_rate_pct": 88.76
+    },
+    {
+      "source_file": "Country_B.xlsx",
+      "country_code": "CTB",
+      "country_name": "Kingdom of Borealis",
+      "total_records": 150,
+      "clean_records": 140,
+      "records_with_warnings": 4,
+      "accepted_records_total": 144,
+      "rejected_records_with_errors": 6,
+      "acceptance_rate_pct": 96.0,
+      "total_students_enrolled": 88036,
+      "male_students_enrolled": 43639,
+      "female_students_enrolled": 44397,
+      "total_teachers": 3772,
+      "avg_female_enrollment_pct": 50.43,
+      "avg_student_teacher_ratio": 25.52,
+      "avg_gross_enrollment_rate_pct": 89.2
+    },
+    {
+      "source_file": "Country_C.xlsx",
+      "country_code": "CTC",
+      "country_name": "Federation of Cyrenia",
+      "total_records": 150,
+      "clean_records": 140,
+      "records_with_warnings": 4,
+      "accepted_records_total": 144,
+      "rejected_records_with_errors": 6,
+      "acceptance_rate_pct": 96.0,
+      "total_students_enrolled": 93993,
+      "male_students_enrolled": 46847,
+      "female_students_enrolled": 47146,
+      "total_teachers": 3911,
+      "avg_female_enrollment_pct": 50.1,
+      "avg_student_teacher_ratio": 24.77,
+      "avg_gross_enrollment_rate_pct": 90.12
+    }
+  ]
+}

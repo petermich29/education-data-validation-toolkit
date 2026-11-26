@@ -1,0 +1,11 @@
+2026-11-26 21:59:04,151 | INFO    | Starting Education Data Validation & Consolidation Pipeline
+2026-11-26 21:59:04,152 | INFO    | Input path: data/input/ | Output directory: outputs
+2026-11-26 21:59:04,153 | INFO    | Discovered 3 input file(s): ['Country_A.xlsx', 'Country_B.xlsx', 'Country_C.xlsx']
+2026-11-26 21:59:04,153 | INFO    | Reading file: Country_A.xlsx
+2026-11-26 21:59:04,856 | INFO    | Completed processing 'Country_A.xlsx': 150 records analyzed.
+2026-11-26 21:59:04,856 | INFO    | Reading file: Country_B.xlsx
+2026-11-26 21:59:05,526 | INFO    | Completed processing 'Country_B.xlsx': 150 records analyzed.
+2026-11-26 21:59:05,526 | INFO    | Reading file: Country_C.xlsx
+2026-11-26 21:59:06,435 | INFO    | Completed processing 'Country_C.xlsx': 150 records analyzed.
+2026-11-26 21:59:06,733 | INFO    | Consolidation complete: 450 total records | 421 clean valid | 11 valid with warnings | 18 rejected with errors.
+2026-11-26 21:59:10,772 | INFO    | All reports successfully generated in 'outputs'.
