@@ -18,22 +18,53 @@ A Python-based toolkit for automating the validation, quality control, cleaning,
 - **Structural & Schema Validation**: Verifies mandatory columns, detects missing worksheets, maps column aliases or slight header misspellings, and distinguishes blocking structural errors from informational notices.
 - **Non-Destructive Data Cleaning**: Normalizes whitespace, numeric formatting (e.g., `"1,200"`, `" 620 "`), academic year ranges, and ISCED level aliases without ever silently replacing missing values with zero.
 - **Statistical & Demographic Consistency Rules**:
-  - **Gender enrollment identity**:
-    $$N_{\text{total}} = N_{\text{male}} + N_{\text{female}}$$
-  - **Official age-group bounds**:
-    $$N_{\text{official age}} \le N_{\text{total}}$$
+  - **Gender enrollment identity**: $N_{\text{total}} = N_{\text{male}} + N_{\text{female}}$
+  - **Official age-group bounds**: $0 \le N_{\text{official age}} \le N_{\text{total}}$
   - **ISCED education level and age-bracket alignment** (`6-11`, `12-14`, `15-17`)
   - **Composite logical key duplicate detection**: `(country_code, year, institution_id, education_level)` separating exact duplicates, conflicting duplicates, and cross-year metadata inconsistencies
   - **Longitudinal year-over-year (YoY) enrollment variation checks** (±50%) and statistical outlier flagging without automatic record deletion
 - **Educational Indicator Calculation & Cross-Verification**:
-  - **Female Enrollment Proportion (%)**:
-    $$P_f = \frac{N_{\text{female}}}{N_{\text{total}}} \times 100$$
-  - **Student-Teacher Ratio**:
-    $$R_{et} = \frac{N_{\text{students}}}{N_{\text{teachers}}}$$
-  - **Gross Enrollment Rate (GER / TBS, %)** (supporting valid rates > 100%):
-    $$\text{GER} = \frac{N_{\text{total}}}{N_{\text{school-age pop}}} \times 100$$
+  - **Female Enrollment Proportion (%)**: $P_f = \dfrac{N_{\text{female}}}{N_{\text{total}}} \times 100$
+  - **Student-Teacher Ratio**: $R_{et} = \dfrac{N_{\text{students}}}{N_{\text{teachers}}}$
+  - **Gross Enrollment Rate (GER / TBS, %)**: $\text{GER} = \dfrac{N_{\text{total}}}{N_{\text{school-age pop}}} \times 100$ (supporting valid rates > 100%)
   - Zero-denominator protection and automatic comparison between declared and recalculated indicators
 - **Multi-Source Consolidation & Analyst-Ready Reports**: Exports formatted multi-sheet Excel reports (`validation_report.xlsx`, `consolidated_data.xlsx`), statistical CSV (`consolidated_data.csv`), JSON metrics (`quality_summary.json`), and execution logs (`execution_log.txt`).
+
+---
+
+## Statistical Formulas & Validation Identities
+
+### 1. Demographic & Enrollment Consistency
+Every institutional record must satisfy gender additivity and official school-age bounds:
+
+$$
+N_{\text{total}} = N_{\text{male}} + N_{\text{female}}
+$$
+
+$$
+0 \le N_{\text{official age}} \le N_{\text{total}}
+$$
+
+### 2. Core Educational Indicators
+Indicators are calculated whenever denominators are strictly positive ($> 0$):
+
+- **Proportion of Female Students Enrolled (%)**:
+
+$$
+P_f = \frac{N_{\text{female}}}{N_{\text{total}}} \times 100
+$$
+
+- **Student-Teacher Ratio**:
+
+$$
+R_{et} = \frac{N_{\text{students}}}{N_{\text{teachers}}}
+$$
+
+- **Gross Enrollment Rate (GER / TBS, %)**:
+
+$$
+\text{GER} = \frac{N_{\text{total}}}{N_{\text{school-age pop}}} \times 100
+$$
 
 ---
 
